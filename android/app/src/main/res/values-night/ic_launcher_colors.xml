@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark mode: dark green background matching the icon's outer color -->
+    <color name="ic_launcher_background">#0D3B2E</color>
+</resources>

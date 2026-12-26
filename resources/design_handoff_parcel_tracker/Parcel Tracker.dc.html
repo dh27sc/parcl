@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Archivo', sans-serif; }
+  a { color: #6c6cf0; text-decoration: none; }
+  a:hover { color: #f0563a; }
+  @keyframes pulseDot { 0%,100% { transform: scale(1); opacity:1 } 50% { transform: scale(1.55); opacity:.35 } }
+  @keyframes ring { 0% { transform: scale(.6); opacity:.55 } 100% { transform: scale(2.4); opacity:0 } }
+</style>
+</helmet>
+
+<div style="min-width:1560px; padding:72px; background:#c8d5c4; font-family:'Archivo',sans-serif;">
+
+  <div style="display:flex; align-items:flex-end; gap:20px; margin-bottom:46px;">
+    <div style="width:56px;height:56px;border-radius:18px;background:#17130f;display:flex;align-items:center;justify-content:center;color:#f3c33e;font-weight:900;font-size:26px;">P</div>
+    <div>
+      <div style="font-weight:900;font-size:40px;letter-spacing:-.02em;color:#17130f;line-height:.9;">PARCL</div>
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.06em;color:#5a6b57;margin-top:6px;">PARCEL TRACKER · TWO LAYOUTS — PHONE + FOLDABLE</div>
+    </div>
+  </div>
+
+  <div style="{{ wrapStyle }}">
+
+    <!-- ============ PHONE ============ -->
+    <div style="flex:none;width:392px;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;color:#4d5e4a;margin:0 0 16px 8px;">PHONE · 390×844</div>
+      <div style="width:392px;background:#0b0b0d;border-radius:56px;padding:11px;box-shadow:0 40px 70px -28px rgba(20,32,20,.55), inset 0 0 0 2px #34343a;">
+        <div style="position:relative;width:370px;height:800px;background:var(--bg,#171311);border-radius:46px;overflow:hidden;">
+          <div style="position:absolute;top:13px;left:50%;transform:translateX(-50%);width:112px;height:33px;background:#000;border-radius:20px;z-index:60;"></div>
+
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;padding:22px 20px 0;">
+            <!-- status bar -->
+            <div style="display:flex;justify-content:space-between;align-items:center;color:var(--tx,#f5f2ec);font-family:'Space Mono',monospace;font-size:12px;font-weight:700;height:24px;">
+              <span>9:41</span>
+              <span style="display:flex;gap:5px;align-items:center;opacity:.85;"><span style="width:16px;height:9px;border:1.5px solid var(--tx,#f5f2ec);border-radius:3px;display:inline-block;"></span></span>
+            </div>
+
+            <!-- greeting -->
+            <div style="display:flex;align-items:center;gap:9px;margin-top:20px;">
+              <div style="width:46px;height:46px;border-radius:16px;flex:none;background:repeating-linear-gradient(-45deg,#3a322c 0 7px,#2c2621 7px 14px);border:1px solid #4a4139;"></div>
+              <div style="flex:1;line-height:1.05;">
+                <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mut,#8b857c);letter-spacing:.04em;">GOOD MORNING</div>
+                <div style="font-weight:800;font-size:19px;color:var(--tx,#f5f2ec);">Mara Ostrowski</div>
+              </div>
+              <div onClick="{{ toggleTheme }}" style="cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--tx,#f5f2ec);color:var(--bg,#17130f);display:flex;align-items:center;justify-content:center;">
+                <span style="width:19px;height:19px;border-radius:50%;border:2.2px solid currentColor;background:linear-gradient(90deg,currentColor 0 50%,transparent 50% 100%);"></span>
+              </div>
+              <div style="width:44px;height:44px;border-radius:50%;background:var(--tx,#f5f2ec);color:var(--bg,#17130f);display:flex;align-items:center;justify-content:center;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              </div>
+              <div style="width:44px;height:44px;border-radius:50%;background:var(--tx,#f5f2ec);color:var(--bg,#17130f);display:flex;align-items:center;justify-content:center;position:relative;">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+                <span style="position:absolute;top:9px;right:10px;width:9px;height:9px;border-radius:50%;background:#f0563a;border:2px solid var(--tx,#f5f2ec);"></span>
+              </div>
+            </div>
+
+            <div style="font-weight:900;font-size:34px;letter-spacing:-.02em;color:var(--tx,#f5f2ec);margin:22px 0 14px;line-height:.95;">INCOMING</div>
+
+            <!-- featured card -->
+            <div style="background:#6c6cf0;border-radius:30px;padding:18px 18px 16px;color:#141020;position:relative;overflow:hidden;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                <span style="display:inline-flex;align-items:center;gap:7px;background:#17130f;color:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;letter-spacing:.06em;padding:7px 12px;border-radius:20px;">
+                  <span style="width:7px;height:7px;border-radius:50%;background:#f3c33e;display:inline-block;"></span>ARRIVING TODAY
+                </span>
+                <div style="width:38px;height:38px;border-radius:50%;background:#17130f;color:#fff;display:flex;align-items:center;justify-content:center;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:14px;margin-top:14px;">
+                <div style="flex:1;">
+                  <div style="font-weight:900;font-size:29px;line-height:.92;letter-spacing:-.02em;">AIR MAX 90</div>
+                  <div style="font-family:'Space Mono',monospace;font-size:12px;margin-top:6px;opacity:.75;">Nike · via DHL Express</div>
+                </div>
+                <div style="width:66px;height:66px;border-radius:20px;flex:none;background:repeating-linear-gradient(-45deg,rgba(23,19,15,.16) 0 6px,rgba(23,19,15,.05) 6px 12px);display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;">
+                  <span style="font-family:'Space Mono',monospace;font-size:8px;color:#141020;opacity:.7;">art</span>
+                </div>
+              </div>
+              <!-- mini map -->
+              <div style="position:relative;height:78px;border-radius:18px;margin-top:14px;overflow:hidden;background:#cfe4d9;background-image:repeating-linear-gradient(0deg,transparent 0 24px,rgba(20,30,20,.07) 24px 25px),repeating-linear-gradient(90deg,transparent 0 30px,rgba(20,30,20,.07) 30px 31px);">
+                <svg viewBox="0 0 330 78" style="position:absolute;inset:0;width:100%;height:100%;"><path d="M18 60 C 90 54, 110 20, 180 26 S 300 30, 316 14" fill="none" stroke="#17130f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="1 9"/></svg>
+                <span style="position:absolute;left:12px;top:52px;width:14px;height:14px;border-radius:50%;background:#f0563a;border:3px solid #cfe4d9;"></span>
+                <span style="position:absolute;right:14px;top:6px;width:14px;height:14px;border-radius:50%;background:#17130f;border:3px solid #cfe4d9;"></span>
+                <span style="position:absolute;right:52px;top:14px;display:inline-flex;align-items:center;gap:6px;background:#17130f;color:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:10px;padding:5px 9px;border-radius:14px;">ETA 2–4 PM</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-top:13px;">
+                <span style="font-weight:700;font-size:13px;">3 stops away</span>
+                <span style="display:inline-flex;align-items:center;gap:7px;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;">
+                  <span style="position:relative;width:9px;height:9px;"><span style="position:absolute;inset:0;border-radius:50%;background:#f0563a;animation:pulseDot 1.6s infinite;"></span></span>LIVE
+                </span>
+              </div>
+            </div>
+
+            <!-- filter row -->
+            <div style="display:flex;gap:9px;margin:16px 0 12px;">
+              <span style="background:var(--tx,#f5f2ec);color:var(--bg,#17130f);font-weight:700;font-size:13px;padding:9px 16px;border-radius:20px;">All · 5</span>
+              <span style="background:var(--surf2,#241d19);color:var(--dim,#b7b0a6);font-weight:600;font-size:13px;padding:9px 16px;border-radius:20px;">In transit</span>
+              <span style="background:var(--surf2,#241d19);color:var(--dim,#b7b0a6);font-weight:600;font-size:13px;padding:9px 16px;border-radius:20px;">Delayed</span>
+            </div>
+
+            <!-- list -->
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;gap:13px;background:var(--surf,#211b18);border-radius:20px;padding:13px 14px;">
+                <div style="width:44px;height:44px;border-radius:14px;flex:none;background:#f0563a;display:flex;align-items:center;justify-content:center;color:#17130f;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21 4 16.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
+                <div style="flex:1;line-height:1.15;">
+                  <div style="font-weight:800;font-size:15px;color:var(--tx,#f5f2ec);">Paperback bundle</div>
+                  <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mut,#8b857c);margin-top:2px;">USPS · 9400 1148 8829</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-family:'Space Mono',monospace;font-size:10px;color:#f3c33e;font-weight:700;">IN TRANSIT</div>
+                  <div style="font-size:12px;color:var(--dim,#b7b0a6);margin-top:3px;">Tomorrow</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:13px;background:var(--surf,#211b18);border-radius:20px;padding:13px 14px;">
+                <div style="width:44px;height:44px;border-radius:14px;flex:none;background:#a6dbe8;display:flex;align-items:center;justify-content:center;color:#17130f;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21 4 16.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
+                <div style="flex:1;line-height:1.15;">
+                  <div style="font-weight:800;font-size:15px;color:var(--tx,#f5f2ec);">Desk lamp</div>
+                  <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mut,#8b857c);margin-top:2px;">UPS · 1Z 999 AA10</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-family:'Space Mono',monospace;font-size:10px;color:#f3c33e;font-weight:700;">IN TRANSIT</div>
+                  <div style="font-size:12px;color:var(--dim,#b7b0a6);margin-top:3px;">Thu</div>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;gap:13px;background:var(--surf,#211b18);border-radius:20px;padding:13px 14px;">
+                <div style="width:44px;height:44px;border-radius:14px;flex:none;background:#f3c33e;display:flex;align-items:center;justify-content:center;color:#17130f;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21 4 16.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></div>
+                <div style="flex:1;line-height:1.15;">
+                  <div style="font-weight:800;font-size:15px;color:var(--tx,#f5f2ec);">Camera lens</div>
+                  <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mut,#8b857c);margin-top:2px;">FedEx · 7712 0043 91</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-family:'Space Mono',monospace;font-size:10px;color:#f0563a;font-weight:700;">DELAYED</div>
+                  <div style="font-size:12px;color:var(--dim,#b7b0a6);margin-top:3px;">Fri</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- bottom nav -->
+          <div style="position:absolute;left:20px;right:20px;bottom:20px;height:64px;background:#0c0a09;border-radius:26px;display:flex;align-items:center;justify-content:space-around;padding:0 10px;box-shadow:0 -10px 30px rgba(0,0,0,.35);">
+            <div style="width:44px;height:44px;border-radius:16px;background:#a6dbe8;color:#17130f;display:flex;align-items:center;justify-content:center;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7M6 10v9h12v-9"/></svg></div>
+            <div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#7d766c;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+            <div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#7d766c;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h4l3-8 4 16 3-8h4"/></svg></div>
+            <div style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#7d766c;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="8" cy="16" r="2.4"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FOLDABLE ============ -->
+    <div style="flex:none;width:1000px;">
+      <div style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;color:#4d5e4a;margin:0 0 16px 8px;">FOLDABLE · OPEN — LIST ↔ MAP + DETAIL</div>
+      <div style="width:1000px;background:#0b0b0d;border-radius:38px;padding:13px;box-shadow:0 46px 80px -30px rgba(20,32,20,.55), inset 0 0 0 2px #34343a;">
+        <div style="position:relative;width:974px;height:672px;background:var(--bg,#171311);border-radius:26px;overflow:hidden;display:flex;">
+          <div style="position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.28),transparent);z-index:50;pointer-events:none;"></div>
+
+          <!-- LEFT PANE: list -->
+          <div style="width:487px;flex:none;display:flex;flex-direction:column;padding:26px 26px 22px;border-right:1px solid var(--border,#2a221d);">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div style="display:flex;align-items:center;gap:11px;">
+                <div style="width:38px;height:38px;border-radius:12px;background:#17130f;display:flex;align-items:center;justify-content:center;color:#f3c33e;font-weight:900;font-size:17px;">P</div>
+                <div style="font-weight:900;font-size:24px;letter-spacing:-.02em;color:var(--tx,#f5f2ec);">PARCELS</div>
+              </div>
+              <div style="display:flex;gap:9px;">
+                <div onClick="{{ toggleTheme }}" style="cursor:pointer;width:40px;height:40px;border-radius:50%;background:var(--tx,#f5f2ec);color:var(--bg,#17130f);display:flex;align-items:center;justify-content:center;"><span style="width:17px;height:17px;border-radius:50%;border:2.2px solid currentColor;background:linear-gradient(90deg,currentColor 0 50%,transparent 50% 100%);"></span></div>
+                <div style="width:40px;height:40px;border-radius:50%;background:var(--tx,#f5f2ec);color:var(--bg,#17130f);display:flex;align-items:center;justify-content:center;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;margin:18px 0 14px;">
+              <span style="background:var(--tx,#f5f2ec);color:var(--bg,#17130f);font-weight:700;font-size:12px;padding:8px 14px;border-radius:18px;">All · 5</span>
+              <span style="background:var(--surf2,#241d19);color:var(--dim,#b7b0a6);font-weight:600;font-size:12px;padding:8px 14px;border-radius:18px;">Today</span>
+              <span style="background:var(--surf2,#241d19);color:var(--dim,#b7b0a6);font-weight:600;font-size:12px;padding:8px 14px;border-radius:18px;">Delayed</span>
+            </div>
+
+            <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:11px;">
+              <sc-for list="{{ parcels }}" as="p" hint-placeholder-count="5">
+                <div onClick="{{ p.pick }}" style="position:relative;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--surf,#211b18);border-radius:20px;padding:13px 14px;">
+                  <div style="width:44px;height:44px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;color:#17130f;background:{{ p.color }};">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21 4 16.5v-9Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+                  </div>
+                  <div style="flex:1;line-height:1.15;min-width:0;">
+                    <div style="font-weight:800;font-size:15px;color:var(--tx,#f5f2ec);">{{ p.item }}</div>
+                    <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mut,#8b857c);margin-top:2px;">{{ p.track }}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div style="font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:{{ p.statusColor }};">{{ p.status }}</div>
+                    <div style="font-size:12px;color:var(--dim,#b7b0a6);margin-top:3px;">{{ p.eta }}</div>
+                  </div>
+                  <sc-if value="{{ p.sel }}" hint-placeholder-val="{{ false }}">
+                    <div style="position:absolute;inset:0;border-radius:20px;border:2px solid {{ p.color }};pointer-events:none;"></div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- RIGHT PANE: map + detail -->
+          <div style="flex:1;display:flex;flex-direction:column;min-width:0;">
+            <!-- map -->
+            <div style="position:relative;height:290px;flex:none;overflow:hidden;background:#cfe4d9;background-image:repeating-linear-gradient(0deg,transparent 0 38px,rgba(20,30,20,.06) 38px 40px),repeating-linear-gradient(90deg,transparent 0 46px,rgba(20,30,20,.06) 46px 48px);">
+              <div style="position:absolute;top:0;bottom:0;left:120px;width:34px;background:rgba(255,255,255,.4);"></div>
+              <div style="position:absolute;left:0;right:0;top:150px;height:30px;background:rgba(255,255,255,.4);"></div>
+              <svg viewBox="0 0 582 290" style="position:absolute;inset:0;width:100%;height:100%;"><path d="M70 230 C 190 210, 150 120, 300 130 S 470 90, 512 56" fill="none" stroke="#17130f" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="1 12"/></svg>
+              <span style="position:absolute;left:60px;top:214px;width:20px;height:20px;border-radius:50%;background:#f0563a;border:4px solid #cfe4d9;box-shadow:0 3px 8px rgba(0,0,0,.25);"></span>
+              <span style="position:absolute;left:56px;top:242px;font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:#17130f;">HOME</span>
+              <span style="position:absolute;right:64px;top:44px;width:24px;height:24px;">
+                <span style="position:absolute;inset:0;border-radius:50%;background:#17130f;opacity:.4;animation:ring 1.8s infinite;"></span>
+                <span style="position:absolute;inset:5px;border-radius:50%;background:#17130f;border:3px solid #cfe4d9;"></span>
+              </span>
+              <div style="position:absolute;left:24px;top:22px;display:inline-flex;align-items:center;gap:9px;background:#17130f;color:#fff;padding:10px 15px;border-radius:20px;">
+                <span style="position:relative;width:9px;height:9px;"><span style="position:absolute;inset:0;border-radius:50%;background:#f0563a;animation:pulseDot 1.6s infinite;"></span></span>
+                <span style="font-family:'Space Mono',monospace;font-weight:700;font-size:12px;">LIVE · ETA {{ selected.etaWindow }}</span>
+              </div>
+              <div style="position:absolute;right:22px;bottom:22px;display:flex;flex-direction:column;gap:8px;">
+                <span style="width:40px;height:40px;border-radius:14px;background:#fff;color:#17130f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.15);">+</span>
+                <span style="width:40px;height:40px;border-radius:14px;background:#fff;color:#17130f;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:0 4px 10px rgba(0,0,0,.15);">−</span>
+              </div>
+            </div>
+
+            <!-- detail -->
+            <div style="flex:1;overflow:hidden;padding:22px 26px;display:flex;flex-direction:column;">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;">
+                <div style="min-width:0;">
+                  <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mut,#8b857c);letter-spacing:.04em;">{{ selected.carrier }} · {{ selected.track }}</div>
+                  <div style="font-weight:900;font-size:30px;letter-spacing:-.02em;color:var(--tx,#f5f2ec);line-height:.95;margin-top:6px;">{{ selected.item }}</div>
+                </div>
+                <span style="flex:none;display:inline-flex;align-items:center;gap:8px;background:{{ selected.color }};color:#17130f;font-weight:800;font-size:12px;padding:9px 15px;border-radius:20px;">
+                  <span style="width:8px;height:8px;border-radius:50%;background:#17130f;"></span>{{ selected.status }}
+                </span>
+              </div>
+
+              <div style="display:flex;gap:10px;margin:16px 0 16px;">
+                <div style="flex:1;background:var(--surf,#211b18);border-radius:18px;padding:13px 15px;">
+                  <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--mut,#8b857c);">ETA</div>
+                  <div style="font-weight:800;font-size:17px;color:var(--tx,#f5f2ec);margin-top:4px;">{{ selected.eta }}</div>
+                </div>
+                <div style="flex:1;background:var(--surf,#211b18);border-radius:18px;padding:13px 15px;">
+                  <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--mut,#8b857c);">DISTANCE</div>
+                  <div style="font-weight:800;font-size:17px;color:var(--tx,#f5f2ec);margin-top:4px;">{{ selected.distance }}</div>
+                </div>
+                <div style="flex:1;background:var(--surf,#211b18);border-radius:18px;padding:13px 15px;">
+                  <div style="font-family:'Space Mono',monospace;font-size:10px;color:var(--mut,#8b857c);">DROP-OFF</div>
+                  <div style="font-weight:800;font-size:17px;color:var(--tx,#f5f2ec);margin-top:4px;">{{ selected.drop }}</div>
+                </div>
+              </div>
+
+              <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--mut,#8b857c);margin-bottom:14px;">TRACKING HISTORY</div>
+              <div style="flex:1;overflow-y:auto;">
+                <sc-for list="{{ selected.events }}" as="e" hint-placeholder-count="4">
+                  <div style="display:flex;gap:15px;">
+                    <div style="display:flex;flex-direction:column;align-items:center;flex:none;width:16px;">
+                      <span style="width:14px;height:14px;border-radius:50%;border:2px solid {{ e.dot }};background:{{ e.fill }};"></span>
+                      <span style="flex:1;width:2px;background:{{ e.line }};min-height:13px;"></span>
+                    </div>
+                    <div style="padding-bottom:11px;line-height:1.2;">
+                      <div style="font-weight:800;font-size:15px;color:{{ e.textColor }};">{{ e.label }}</div>
+                      <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--mut,#8b857c);margin-top:3px;">{{ e.meta }}</div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { selected: 'p1', theme: 'dark' };
+
+  raw() {
+    return [
+      { id:'p1', item:'Air Max 90', color:'#6c6cf0', carrier:'DHL EXPRESS', track:'JD0148 8829 21',
+        status:'OUT FOR DELIVERY', statusColor:'#f3c33e', eta:'Today · 2–4 PM', etaWindow:'2–4 PM',
+        distance:'1.2 mi', drop:'Front door',
+        events:[
+          {label:'Out for delivery', meta:'8:12 AM · Local courier, Astoria NY', state:'active'},
+          {label:'Arrived at delivery facility', meta:'6:40 AM · Queens, NY', state:'done'},
+          {label:'Departed sorting center', meta:'Yesterday · Newark, NJ', state:'done'},
+          {label:'Shipped from warehouse', meta:'Mar 11 · Leipzig, DE', state:'done'},
+        ]},
+      { id:'p2', item:'Paperback bundle', color:'#f0563a', carrier:'USPS', track:'9400 1148 8829',
+        status:'IN TRANSIT', statusColor:'#f3c33e', eta:'Tomorrow · AM', etaWindow:'9–12 AM',
+        distance:'46 mi', drop:'Mailbox',
+        events:[
+          {label:'In transit to next facility', meta:'Today · Harrisburg, PA', state:'active'},
+          {label:'Departed regional hub', meta:'Yesterday · Pittsburgh, PA', state:'done'},
+          {label:'Accepted at origin', meta:'Mar 12 · Columbus, OH', state:'done'},
+          {label:'Label created', meta:'Mar 11 · bookshop.org', state:'done'},
+        ]},
+      { id:'p3', item:'Desk lamp', color:'#a6dbe8', carrier:'UPS', track:'1Z 999 AA10',
+        status:'IN TRANSIT', statusColor:'#f3c33e', eta:'Thu · 12–6 PM', etaWindow:'12–6 PM',
+        distance:'88 mi', drop:'Front door',
+        events:[
+          {label:'On the way', meta:'Today · Allentown, PA', state:'active'},
+          {label:'Origin scan', meta:'Yesterday · Louisville, KY', state:'done'},
+          {label:'Label created', meta:'Mar 12 · Warehouse', state:'done'},
+        ]},
+      { id:'p4', item:'Camera lens', color:'#f3c33e', carrier:'FedEx', track:'7712 0043 91',
+        status:'DELAYED', statusColor:'#f0563a', eta:'Fri · est.', etaWindow:'TBD',
+        distance:'—', drop:'Signature',
+        events:[
+          {label:'Delay — weather hold', meta:'Today · Memphis, TN', state:'alert'},
+          {label:'Arrived at hub', meta:'Yesterday · Memphis, TN', state:'done'},
+          {label:'Picked up', meta:'Mar 12 · Dallas, TX', state:'done'},
+        ]},
+      { id:'p5', item:'Vinyl records', color:'#efe7d7', carrier:'DHL', track:'JD0055 1290 04',
+        status:'ARRIVING', statusColor:'#f3c33e', eta:'Today · 6–8 PM', etaWindow:'6–8 PM',
+        distance:'4.5 mi', drop:'Front door',
+        events:[
+          {label:'Out for delivery', meta:'11:20 AM · Brooklyn, NY', state:'active'},
+          {label:'At local facility', meta:'9:05 AM · Brooklyn, NY', state:'done'},
+          {label:'Customs cleared', meta:'Mar 12 · JFK, NY', state:'done'},
+        ]},
+    ];
+  }
+
+  eventStyle(e) {
+    const line = 'var(--line,#3a2f28)';
+    if (e.state === 'active') return { dot:'#f0563a', fill:'#f0563a', line, textColor:'var(--tx,#f5f2ec)' };
+    if (e.state === 'alert')  return { dot:'#f0563a', fill:'transparent', line, textColor:'#f0563a' };
+    if (e.state === 'done')   return { dot:'var(--dot-done,#4a4139)', fill:'var(--dot-done,#4a4139)', line, textColor:'var(--dim,#b7b0a6)' };
+    return { dot:line, fill:'transparent', line, textColor:'var(--mut,#8b857c)' };
+  }
+
+  themeVars() {
+    const T = {
+      dark:  {'--bg':'#171311','--tx':'#f5f2ec','--mut':'#8b857c','--dim':'#b7b0a6','--surf':'#211b18','--surf2':'#241d19','--border':'#2a221d','--line':'#3a2f28','--dot-done':'#4a4139'},
+      light: {'--bg':'#e7dfce','--tx':'#17130f','--mut':'#8b8474','--dim':'#5c5346','--surf':'#ffffff','--surf2':'#dcd2be','--border':'#d5cbb6','--line':'#d0c6b1','--dot-done':'#b6ab95'},
+    };
+    return T[this.state.theme] || T.dark;
+  }
+
+  renderVals() {
+    const sel = this.state.selected;
+    const parcels = this.raw().map(p => ({
+      ...p,
+      sel: p.id === sel,
+      pick: () => this.setState({ selected: p.id }),
+    }));
+    const selected = parcels.find(p => p.id === sel) || parcels[0];
+    const selWithEvents = {
+      ...selected,
+      events: selected.events.map((e, i) => ({
+        ...e,
+        ...this.eventStyle(e),
+        line: i === selected.events.length - 1 ? 'transparent' : this.eventStyle(e).line,
+      })),
+    };
+    const wrapStyle = Object.assign(
+      { display:'flex', gap:'80px', alignItems:'flex-start', flexWrap:'wrap' },
+      this.themeVars()
+    );
+    return {
+      parcels, selected: selWithEvents, wrapStyle,
+      theme: this.state.theme,
+      toggleTheme: () => this.setState(s => ({ theme: s.theme === 'dark' ? 'light' : 'dark' })),
+    };
+  }
+}
+</script>
+</body>
+</html>
