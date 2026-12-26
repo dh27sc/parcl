@@ -168,7 +168,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                 child: Text(
-                  'Parcl follows parcels on their way to Seychelles. Tracking '
+                  'Tracking '
                   'numbers are sent to the tracking services above to look '
                   'them up; your list is stored on this device.',
                   style: T.caption.copyWith(color: c.text3),

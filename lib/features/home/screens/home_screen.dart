@@ -192,7 +192,7 @@ class _FirstRun extends StatelessWidget {
               const SizedBox(height: 4),
               Text(
                 'Add a tracking number and Parcl follows the parcel from the '
-                'seller to Seychelles, across carriers.',
+                'seller to your door, across carriers.',
                 style: T.subhead.copyWith(color: c.text2),
               ),
               const SizedBox(height: 16),

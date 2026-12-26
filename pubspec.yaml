@@ -1,5 +1,5 @@
 name: parcl
-description: "PARCL — Parcel tracker for Seychelles"
+description: "Parcl, a parcel tracker"
 publish_to: 'none'
 version: 1.0.0+1
 

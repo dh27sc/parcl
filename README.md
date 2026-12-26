@@ -1,6 +1,6 @@
 # Parcl
 
-Parcel tracking for Seychelles. Flutter, Android. By **dh27sc**.
+A parcel tracker. Flutter, Android. By **dh27sc**.
 
 Add a tracking number and follow the parcel from the seller to your door. DHL Express and most other
 carriers are tracked through Ship24; AliExpress, 4PX and Cainiao lines through Cainiao.
