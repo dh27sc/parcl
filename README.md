@@ -37,6 +37,11 @@ Built and tested on an Honor Magic V5.
 
 Two panes start at 600 dp, so tablets get the same layout.
 
+## Tested on
+
+- Honor Magic V5 (foldable), MagicOS 11
+- Samsung Galaxy S26 Ultra
+
 ## API key
 
 Parcl needs a Ship24 API key. Cainiao needs none.
