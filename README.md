@@ -72,6 +72,10 @@ flutter run --dart-define=PARCL_DEMO=true
 
 The demo flag runs on sample parcels with no saved data and no network.
 
+## Licence
+
+MIT. See `LICENSE`.
+
 ## Credits
 
 Type: [Apfel Grotezk](https://www.collletttivo.it/typefaces/apfel-grotezk) by Luigi Gorlero for
